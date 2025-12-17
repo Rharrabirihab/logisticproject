@@ -1,0 +1,82 @@
+<odoo>
+    <template id="report_logistique_solution">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Solution logistique : <span t-field="o.name"/></h2>
+                        <p>
+                            Client : <span t-field="o.entreprise_id"/>
+                            <br/>
+                            État : <span t-field="o.etat"/>
+                            <br/>
+                            Période :
+                            <span t-field="o.date_debut"/> -
+                            <span t-field="o.date_fin"/>
+                        </p>
+
+                        <h3>Description du projet</h3>
+                        <p t-field="o.description"/>
+
+                        <h3>Processus logistiques</h3>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Type</th>
+                                    <th>Problèmes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.processus_ids" t-as="p">
+                                    <td><span t-field="p.name"/></td>
+                                    <td><span t-field="p.type_processus"/></td>
+                                    <td><span t-field="p.problemes"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Modules SI proposés</h3>
+                        <ul>
+                            <li t-foreach="o.module_ids" t-as="m">
+                                <strong t-field="m.nom_affichage"/> -
+                                <span t-field="m.technologie"/>
+                            </li>
+                        </ul>
+
+                        <h3>KPI principaux</h3>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Valeur cible</th>
+                                    <th>Valeur actuelle</th>
+                                    <th>Écart</th>
+                                    <th>Unité</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.kpi_ids" t-as="k">
+                                    <td><span t-field="k.name"/></td>
+                                    <td><span t-field="k.valeur_cible"/></td>
+                                    <td><span t-field="k.valeur_actuelle"/></td>
+                                    <td><span t-field="k.ecart"/></td>
+                                    <td><span t-field="k.unite"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Scénarios de simulation</h3>
+                        <ul>
+                            <li t-foreach="o.scenario_ids" t-as="s">
+                                <strong t-field="s.name"/> -
+                                <span t-field="s.type_scenario"/> :
+                                <span t-field="s.solution_proposee"/>
+                            </li>
+                        </ul>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Données de démonstration pour le module logistique_solution -->
+    
+    <!-- Modules SI prédéfinis -->
+    <record id="demo_module_erp" model="logistique.module">
+        <field name="nom_technique">module_erp</field>
+        <field name="nom_affichage">ERP Odoo</field>
+        <field name="technologie">erp</field>
+        <field name="fonctionnalite">Intégration complète des processus métier, gestion des stocks, facturation, comptabilité</field>
+    </record>
+    
+    <record id="demo_module_wms" model="logistique.module">
+        <field name="nom_technique">module_wms</field>
+        <field name="nom_affichage">Warehouse Management System</field>
+        <field name="technologie">wms</field>
+        <field name="fonctionnalite">Gestion des entrepôts, optimisation des emplacements, picking, packing, inventaire en temps réel</field>
+    </record>
+    
+    <record id="demo_module_tms" model="logistique.module">
+        <field name="nom_technique">module_tms</field>
+        <field name="nom_affichage">Transport Management System</field>
+        <field name="technologie">tms</field>
+        <field name="fonctionnalite">Optimisation des itinéraires, gestion des flottes, suivi GPS, facturation transport</field>
+    </record>
+    
+    <record id="demo_module_iot" model="logistique.module">
+        <field name="nom_technique">module_iot</field>
+        <field name="nom_affichage">IoT et Capteurs</field>
+        <field name="technologie">iot</field>
+        <field name="fonctionnalite">Capteurs de température, humidité, géolocalisation en temps réel, surveillance des conditions de stockage</field>
+    </record>
+    
+    <record id="demo_module_blockchain" model="logistique.module">
+        <field name="nom_technique">module_blockchain</field>
+        <field name="nom_affichage">Blockchain Traçabilité</field>
+        <field name="technologie">blockchain</field>
+        <field name="fonctionnalite">Traçabilité immuable des produits, certification d'origine, lutte contre la contrefaçon</field>
+    </record>
+    
+    <!-- Entreprises démo -->
+    <record id="demo_entreprise_pharma" model="res.partner">
+        <field name="name">PharmaLog Inc.</field>
+        <field name="is_company">True</field>
+        <field name="company_type">company</field>
+        <field name="slistt">123 Avenue de la Santé</field>
+        <field name="city">Casablanca</field>
+        <field name="country_id" ref="base.ma"/>
+    </record>
+    
+    <record id="demo_entreprise_agro" model="res.partner">
+        <field name="name">AgroFood Maroc</field>
+        <field name="is_company">True</field>
+        <field name="company_type">company</field>
+        <field name="slistt">456 Boulevard des Récoltes</field>
+        <field name="city">Marrakech</field>
+        <field name="country_id" ref="base.ma"/>
+    </record>
+    
+    <!-- Solution logistique démo pour PharmaLog -->
+    <record id="demo_solution_pharma" model="logistique.solution">
+        <field name="name">Solution Traçabilité Pharma</field>
+        <field name="entreprise_id" ref="demo_entreprise_pharma"/>
+        <field name="description">Solution intégrée pour la traçabilité des produits pharmaceutiques sensibles avec contrôle de température et blockchain</field>
+        <field name="date_debut">2024-01-15</field>
+        <field name="date_fin">2024-06-30</field>
+        <field name="etat">en_conception</field>
+        <field name="module_ids" eval="[(6, 0, [ref('demo_module_erp'), ref('demo_module_iot'), ref('demo_module_blockchain')])]"/>
+    </record>
+    
+    <!-- Processus pour la solution Pharma -->
+    <record id="demo_processus_stock_pharma" model="logistique.processus">
+        <field name="name">Gestion des stocks pharmaceutiques</field>
+        <field name="type_processus">stock</field>
+        <field name="description">Gestion des stocks de produits pharmaceutiques avec contrôle des dates de péremption</field>
+        <field name="problemes">Manque de visibilité en temps réel, erreurs d'inventaire, ruptures de stock fréquentes</field>
+        <field name="solution_id" ref="demo_solution_pharma"/>
+    </record>
+    
+    <record id="demo_processus_distribution_pharma" model="logistique.processus">
+        <field name="name">Distribution réfrigérée</field>
+        <field name="type_processus">distribution</field>
+        <field name="description">Distribution des produits sous chaîne du froid</field>
+        <field name="problemes">Pannes de réfrigération non détectées, pertes de produits, traçabilité incomplète</field>
+        <field name="solution_id" ref="demo_solution_pharma"/>
+    </record>
+    
+    <!-- KPI pour la solution Pharma -->
+    <record id="demo_kpi_taux_rupture" model="logistique.kpi">
+        <field name="name">Taux de rupture de stock</field>
+        <field name="description">Pourcentage de références en rupture de stock</field>
+        <field name="valeur_cible">2.0</field>
+        <field name="valeur_actuelle">8.5</field>
+        <field name="unite">%</field>
+        <field name="solution_id" ref="demo_solution_pharma"/>
+    </record>
+    
+    <record id="demo_kpi_taux_service" model="logistique.kpi">
+        <field name="name">Taux de service</field>
+        <field name="description">Pourcentage de commandes livrées dans les délais</field>
+        <field name="valeur_cible">98.0</field>
+        <field name="valeur_actuelle">85.0</field>
+        <field name="unite">%</field>
+        <field name="solution_id" ref="demo_solution_pharma"/>
+    </record>
+    
+    <record id="demo_kpi_delai_moyen" model="logistique.kpi">
+        <field name="name">Délai moyen de livraison</field>
+        <field name="description">Délai moyen entre la commande et la livraison</field>
+        <field name="valeur_cible">24</field>
+        <field name="valeur_actuelle">48</field>
+        <field name="unite">heures</field>
+        <field name="solution_id" ref="demo_solution_pharma"/>
+    </record>
+    
+    <!-- Scénarios pour la solution Pharma -->
+    <record id="demo_scenario_rupture" model="logistique.scenario">
+        <field name="name">Rupture de stock d'un vaccin critique</field>
+        <field name="type_scenario">rupture_stock</field>
+        <field name="description">Un vaccin essentiel est en rupture de stock dans le centre principal alors que des commandes urgentes arrivent des hôpitaux</field>
+        <field name="solution_proposee">Le système IoT alerte en temps réel sur les stocks critiques. Le module WMS identifie les stocks disponibles dans d'autres entrepôts. Le TMS optimise le transfert urgent.</field>
+        <field name="solution_id" ref="demo_solution_pharma"/>
+    </record>
+    
+    <record id="demo_scenario_temperature" model="logistique.scenario">
+        <field name="name">Dépassement de température</field>
+        <field name="type_scenario">produit_sensible</field>
+        <field name="description">Un capteur IoT détecte une température trop élevée dans un camion réfrigéré transportant des vaccins</field>
+        <field name="solution_proposee">Alerte immédiate au responsable logistique. Redirection du camion vers le centre de contrôle le plus proche. Traçabilité blockchain de l'incident.</field>
+        <field name="solution_id" ref="demo_solution_pharma"/>
+    </record>
+    
+    <!-- Solution logistique démo pour AgroFood -->
+    <record id="demo_solution_agro" model="logistique.solution">
+        <field name="name">Optimisation Supply Chain Agro-alimentaire</field>
+        <field name="entreprise_id" ref="demo_entreprise_agro"/>
+        <field name="description">Solution pour optimiser la chaîne d'approvisionnement des produits frais avec réduction des pertes</field>
+        <field name="date_debut">2024-02-01</field>
+        <field name="date_fin">2024-08-31</field>
+        <field name="etat">en_analyse</field>
+        <field name="module_ids" eval="[(6, 0, [ref('demo_module_erp'), ref('demo_module_wms'), ref('demo_module_tms'), ref('demo_module_ia')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Actions -->
+    <record id="action_logistique_kpi" model="ir.actions.act_window">
+        <field name="name">KPI Logistique</field>
+        <field name="res_model">logistique.kpi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_logistique_scenario" model="ir.actions.act_window">
+        <field name="name">Scénarios de Simulation</field>
+        <field name="res_model">logistique.scenario</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_logistique_solution" model="ir.actions.act_window">
+        <field name="name">Solutions Logistiques</field>
+        <field name="res_model">logistique.solution</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_logistique_processus" model="ir.actions.act_window">
+        <field name="name">Processus Logistiques</field>
+        <field name="res_model">logistique.processus</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_logistique_module" model="ir.actions.act_window">
+        <field name="name">Modules Logistique</field>
+        <field name="res_model">logistique.module</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu principal -->
+    <menuitem id="menu_logistique_root"
+              name="Logistique"
+              sequence="10"/>
+
+    <!-- Sous-menus -->
+    <menuitem id="menu_logistique_processus"
+              name="Processus Logistiques"
+              parent="menu_logistique_root"
+              action="action_logistique_processus"
+              sequence="20"/>
+              
+    <menuitem id="menu_logistique_solution" 
+              name="Solutions" 
+              parent="menu_logistique_root"
+              action="action_logistique_solution" 
+              sequence="30"/>
+              
+    <menuitem id="menu_logistique_scenario" 
+              name="Scénarios" 
+              parent="menu_logistique_root"
+              action="action_logistique_scenario" 
+              sequence="40"/>
+              
+    <menuitem id="menu_logistique_kpi" 
+              name="KPI Logistique" 
+              parent="menu_logistique_root"
+              action="action_logistique_kpi" 
+              sequence="50"/>
+              
+    <menuitem id="menu_logistique_module"
+              name="Modules Logistique"
+              parent="menu_logistique_root"
+              action="action_logistique_module"
+              sequence="60"/>
+</odoo>

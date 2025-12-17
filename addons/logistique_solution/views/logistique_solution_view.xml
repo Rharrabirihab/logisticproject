@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue Liste -->
+    <record id="view_logistique_solution_list" model="ir.ui.view">
+        <field name="name">logistique.solution.list</field>
+        <field name="model">logistique.solution</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="entreprise_id"/>
+                <field name="etat"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+                <field name="nb_processus"/>
+                <field name="nb_modules"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire complète -->
+    <record id="view_logistique_solution_form" model="ir.ui.view">
+        <field name="name">logistique.solution.form</field>
+        <field name="model">logistique.solution</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_conception" type="object" string="Passer en conception" states="en_analyse" class="btn-primary"/>
+                    <button name="action_mark_test" type="object" string="Passer en test" states="en_conception" class="btn-primary"/>
+                    <button name="action_mark_production" type="object" string="Passer en production" states="en_test" class="btn-primary"/>
+                    <button name="action_mark_termine" type="object" string="Terminer" states="en_production" class="btn-primary"/>
+                    <field name="etat" widget="statusbar" statusbar_visible="en_analyse,en_conception,en_test,en_production,termine"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Nom de la solution" class="oe_inline"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="entreprise_id"/>
+                            <field name="type_processus"/>
+                        </group>
+                        <group>
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" nolabel="1"/>
+                        </page>
+                        <page string="Problèmes">
+                            <field name="problemes" nolabel="1"/>
+                        </page>
+                        <page string="Processus" attrs="{'invisible': [('nb_processus', '=', 0)]}">
+                            <field name="processus_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="type_processu"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Modules" attrs="{'invisible': [('nb_modules', '=', 0)]}">
+                            <field name="module_ids">
+                                <list>
+                                    <field name="nom"/>
+                                    <field name="type_module"/>
+                                    <field name="version"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="KPI" attrs="{'invisible': [('kpi_ids', '=', [])]}">
+                            <field name="kpi_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="valeur_cible"/>
+                                    <field name="valeur_actuelle"/>
+                                    <field name="ecart"/>
+                                    <field name="unite"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Scénarios" attrs="{'invisible': [('scenario_ids', '=', [])]}">
+                            <field name="scenario_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="type_scenario"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Documents">
+                            <group>
+                                <field name="fichier_cahier_charges" filename="fichier_cahier_charges_name"/>
+                                <field name="schema_flux" filename="schema_flux_name"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

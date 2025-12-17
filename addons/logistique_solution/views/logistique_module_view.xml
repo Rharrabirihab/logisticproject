@@ -1,0 +1,36 @@
+<!-- views/logistique_module_views.xml -->
+<odoo>
+    <record id="view_logistique_module_list" model="ir.ui.view">
+        <field name="name">logistique.module.list</field>
+        <field name="model">logistique.module</field>
+        <field name="arch" type="xml">
+            <list string="Modules Logistique">
+                <field name="nom_technique"/>
+                <field name="nom_affichage"/>
+                <field name="technologie"/>
+                <field name="fonctionnalite"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_logistique_module_form" model="ir.ui.view">
+        <field name="name">logistique.module.form</field>
+        <field name="model">logistique.module</field>
+        <field name="arch" type="xml">
+            <form string="Module Logistique">
+                <sheet>
+                    <group>
+                        <field name="nom_technique"/>
+                        <field name="nom_affichage"/>
+                        <field name="technologie"/>
+                        <field name="fonctionnalite"/>
+                        <field name="solution_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour accéder à la liste -->
+    
+</odoo>

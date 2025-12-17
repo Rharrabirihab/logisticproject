@@ -1,0 +1,14 @@
+<odoo>
+    <!-- Action de rapport pour les solutions logistiques -->
+    <record id="action_report_logistique_solution" model="ir.actions.report">
+        <field name="name">Dossier de solution logistique</field>
+        <field name="model">logistique.solution</field>
+        <field name="report_type">qweb-pdf</field>
+        <!-- module_name à remplacer par logistique_solution si c'est le nom technique de ton module -->
+        <field name="report_name">logistique_solution.report_logistique_solution</field>
+        <field name="report_file">logistique_solution.report_logistique_solution</field>
+        <field name="print_report_name">'Solution - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_logistique_solution"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

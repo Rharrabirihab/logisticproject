@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_logistique_solution,logistique.solution,model_logistique_solution,,1,1,1,1
+access_logistique_processus,logistique.processus,model_logistique_processus,,1,1,1,1
+access_logistique_module,logistique.module,model_logistique_module,,1,1,1,1
+access_logistique_kpi,logistique.kpi,model_logistique_kpi,,1,1,1,1
+access_logistique_scenario,logistique.scenario,model_logistique_scenario,,1,1,1,1
